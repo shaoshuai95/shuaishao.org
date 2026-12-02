@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuai Shao 邵率 | Social-Developmental Psychologist</title>
+<meta name="description" content="Shuai Shao, Ph.D., postdoctoral scholar in the Cooperation Lab at Boston College. Research on children's economic and moral socialization.">
+<meta property="og:title" content="Shuai Shao 邵率">
+<meta property="og:description" content="I am Shuai Shao, studying how children reason about social structures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#14264a; --plum-deep:#0b1730; --plum-bright:#1f3d73;
+    --copper:#b0602c; --copper-bright:#d38a52;
+    --ivory:#f5f1ea; --paper:#fbf8f2; --graphite:#1a1a1f; --slate:#6b7280;
+    --rule:rgba(26,26,31,.12); --rule-ivory:rgba(245,241,234,.16);
+    --display:'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Noto Sans SC',sans-serif;
+    --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+    --wrap:min(1180px, 100% - 3rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--display);background:var(--ivory);color:var(--graphite);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:var(--wrap);margin-inline:auto}
+
+  /* ---------- header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,border-color .35s,color .35s;
+         color:var(--ivory);border-bottom:1px solid transparent}
+  header.solid{background:rgba(245,241,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+               color:var(--graphite);border-color:var(--rule)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:600;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none}
+  .logo i{font-style:normal;color:var(--copper-bright)}
+  header.solid .logo i{color:var(--copper)}
+  .logo small{font-weight:400;font-size:.85rem;opacity:.7;margin-left:.4rem}
+  nav ul{display:flex;gap:1.75rem;list-style:none}
+  nav a{text-decoration:none;font-size:.92rem;opacity:.85}
+  nav a:hover{opacity:1;color:var(--copper-bright)}
+  header.solid nav a:hover{color:var(--copper)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;
+        background:radial-gradient(120% 90% at 20% 10%, var(--plum-bright) 0%, var(--plum) 38%, var(--plum-deep) 78%, #050b18 100%);
+        color:var(--ivory)}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .ss{
+    --s-color:var(--copper-bright); /* color of both S letters; try var(--ivory) */
+    --S:min(21vw, 52vh);
+    --t:calc(var(--S) * .155);
+    display:grid;
+    grid-template-columns:auto auto auto auto auto;
+    grid-template-rows:auto auto;
+    column-gap:calc(var(--S) * .07);
+    position:relative;z-index:1;
+    padding-inline:1.5rem;
+  }
+  .S{grid-row:1 / 3;font-size:var(--S);line-height:.78;font-weight:500;letter-spacing:-.04em;
+     color:var(--s-color);user-select:none;padding-top:.04em}
+  .S.c1{grid-column:2}
+  .S.c2{grid-column:4}
+
+  .t{position:relative;font-size:var(--t);line-height:1.12;font-weight:400;letter-spacing:-.015em;white-space:pre}
+  .t .sizer{visibility:hidden;display:block}
+  .t .typed{position:absolute;inset:0;display:block}
+  .t.l{grid-column:1;text-align:right;color:rgba(245,241,234,.78)}
+  /* left phrase: one block spanning both rows; JS spaces its lines so the
+     first lines up with "huai" and the last with "ocial" */
+  .lblock{grid-row:1 / 3;align-self:start;height:0;overflow:visible}
+  .t.m{grid-column:3}
+  .t.r{grid-column:5}
+  .row1{grid-row:1;align-self:start;margin-top:calc(var(--S) * .09)}
+  .row2{grid-row:2;align-self:end;margin-bottom:calc(var(--S) * .03)}
+  .t.m,.t.r{font-weight:500}
+
+  .caret{display:inline-block;width:.07em;height:.95em;margin-left:.05em;vertical-align:-.1em;
+         background:var(--copper-bright);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .hero-meta{position:absolute;left:0;right:0;bottom:2rem;z-index:1;display:flex;justify-content:space-between;
+             width:var(--wrap);margin:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;
+             text-transform:uppercase;color:rgba(245,241,234,.55)}
+  .hero-meta a{text-decoration:none}
+  .hero-meta a:hover{color:var(--copper-bright)}
+  .down{display:inline-block;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(5px)}}
+
+  /* ---------- sections ---------- */
+  section{padding:7rem 0;border-top:1px solid var(--rule)}
+  section.paper{background:var(--paper)}
+  .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--copper)}
+  h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-bottom:2.5rem}
+  h2 em{font-style:normal;color:var(--copper)}
+  h3{font-size:1.3rem;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-bottom:.8rem}
+  p{max-width:68ch}
+  p + p{margin-top:1.1rem}
+  .lede{font-size:1.15rem}
+  .prose a,.pub a{text-decoration:underline;text-decoration-color:rgba(176,96,44,.5);text-underline-offset:3px}
+  .prose a:hover,.pub a:hover{color:var(--copper)}
+  .prose a.btn{text-decoration:none}
+  .prose a.btn.primary:hover{color:var(--ivory)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:4rem;align-items:start}
+  .portrait{border-radius:4px;overflow:hidden;aspect-ratio:873/802;background:var(--rule)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .cn{font-weight:400;color:var(--slate)}
+  .links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:999px;text-decoration:none;
+       font-size:.92rem;border:1px solid var(--rule);transition:.2s}
+  .btn:hover{border-color:var(--copper);color:var(--copper)}
+  .btn.primary{background:var(--plum);color:var(--ivory);border-color:var(--plum)}
+  .btn.primary:hover{background:var(--plum-bright);color:var(--ivory)}
+
+  /* research */
+  .levels{display:grid;gap:0;border-top:1px solid var(--rule);margin-top:3rem}
+  .level{display:grid;grid-template-columns:220px 1fr;gap:3rem;padding:2.6rem 0;border-bottom:1px solid var(--rule)}
+  .level .num{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+
+  /* publications */
+  .pubs{list-style:none;border-top:1px solid var(--rule)}
+  .pub{display:grid;grid-template-columns:70px 1fr;gap:1.5rem;padding:1.8rem 0;border-bottom:1px solid var(--rule)}
+  .pub .yr{font-family:var(--mono);font-size:.85rem;color:var(--copper);padding-top:.15rem}
+  .pub .cite{max-width:none}
+  .pub .title{font-weight:500}
+  .pub .venue{font-style:italic}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
+  .tag{padding:.25rem .6rem;border-radius:999px;background:rgba(20,38,74,.07);color:var(--plum)}
+  .tags a{padding:.25rem .6rem;border-radius:999px;border:1px solid var(--rule);text-decoration:none}
+  .tags a:hover{border-color:var(--copper);color:var(--copper)}
+
+  /* cv */
+  .cv-frame{width:100%;height:80vh;border:1px solid var(--rule);border-radius:4px;background:#fff}
+
+  /* photo band */
+  .band{height:60vh;background:var(--plum-deep) center/cover no-repeat;position:relative}
+  .band figcaption{position:absolute;right:1.5rem;bottom:1.2rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+                   text-transform:uppercase;color:rgba(245,241,234,.8);background:rgba(26,26,31,.35);padding:.35rem .7rem;border-radius:3px}
+  .band figcaption a{text-decoration:none}
+
+  /* footer */
+  footer{background:var(--plum-deep);color:var(--ivory);padding:5rem 0 2.5rem}
+  .foot-cta{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;max-width:20ch}
+  .foot-cta em{font-style:normal;color:var(--copper-bright)}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule-ivory);
+             font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:rgba(245,241,234,.6)}
+  .foot-grid a{text-decoration:none;margin-right:1.4rem}
+  .foot-grid a:hover{color:var(--copper-bright)}
+  footer .btn{border-color:var(--rule-ivory)}
+  footer .btn:hover{border-color:var(--copper-bright);color:var(--copper-bright)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:820px){
+    nav ul{gap:1.1rem}
+    .logo small{display:none}
+    .about{grid-template-columns:1fr;gap:2.5rem}
+    .portrait{max-width:320px}
+    .level{grid-template-columns:1fr;gap:1rem}
+    .pub{grid-template-columns:1fr;gap:.4rem}
+    section{padding:5rem 0}
+  }
+  @media (max-width:600px){
+    nav{display:none}
+    .ss{--S:min(28vw, 40vh);--t:calc(var(--S) * .14);padding-inline:.75rem;column-gap:calc(var(--S) * .05)}
+    .hero-meta > span{display:none}
+    .hero-meta{justify-content:flex-end}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .caret,.down{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top-bar">
+  <div class="wrap bar">
+    <a class="logo" href="#top">Shuai Shao<i>.</i><small>邵率</small></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#cv">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<main id="top">
+<section class="hero" style="border:0;padding:0" aria-label="I am Shuai Shao, studying how children reason about social structures.">
+  <div class="ss" aria-hidden="true">
+    <div class="t l lblock" id="lblock"><span class="sizer" id="l-sizer"></span><span class="typed"><span id="l1"></span><span id="lbr"></span><span id="l2"></span></span></div>
+    <div class="S c1">S</div>
+    <div class="t m row1"><span class="sizer" data-for="m1">huai</span><span class="typed" id="m1"></span></div>
+    <div class="S c2">S</div>
+    <div class="t r row1"><span class="sizer" data-for="r1">hao</span><span class="typed" id="r1"></span></div>
+
+    <div class="t m row2"><span class="sizer" id="m2-sizer">ocial</span><span class="typed" id="m2"></span></div>
+    <div class="t r row2"><span class="sizer" id="r2-sizer">tructures</span><span class="typed" id="r2"></span></div>
+  </div>
+
+  <div class="hero-meta">
+    <span>Postdoctoral scholar · Boston College</span>
+    <a href="#about">Scroll <span class="down">↓</span></a>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait rv">
+      <img src="headshot.jpg" alt="Portrait of Shuai Shao"
+           onerror="this.onerror=null;this.src='https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcQ3_0gkiJ4ZOn3tYLZY4C7a5p0WQpC_jO8ahC9II7O1F_NBw_067__OEATbw9eMHiIwyfz9JZMi3a2mgE9Jq1Q27Q_3vABp598uEqtdkQIxn_BRpBhN4muPoZgtvphoVyx_VEf5H-heheFRiWPwhMgNR_nxCJswHkQa-5C8BiS6wUVMC-feA3v3Ni8Ve6Z65-hj-Fwt27rbNSYsSkYVbg_6a9v7IaakSI1HOjk6gg=w1280'">
+    </div>
+    <div class="prose rv">
+      <div class="eyebrow">About</div>
+      <h2>Shuai Shao, Ph.D. <span class="cn">| 邵率</span></h2>
+      <p class="lede">Hello! I am Shuai Shao (he/him), a postdoctoral scholar in Dr. Katherine McAuliffe's <a href="https://www.bccooperationlab.com/" target="_blank" rel="noopener">Cooperation Lab</a> at Boston College. I am a social-developmental psychologist interested in how people perceive the complex social world, with a major focus on economic and moral socialization.</p>
+      <p>For example, how do children reason about social inequality and distribution systems? How do children internalize diverse (or even conflicting) moral norms and regulate their behaviors and beliefs over development? I take developmental, evolutionary, and cross-cultural approaches to answer these questions.</p>
+      <p>Before joining Boston College, I received my Ph.D. in Experimental Psychology with a Specialization in Computational Social Science at the University of California, San Diego (UCSD). I worked in <a href="http://heymanlab.ucsd.edu/index.html" target="_blank" rel="noopener">Dr. Gail Heyman</a>'s <a href="https://scdlab.ucsd.edu/" target="_blank" rel="noopener">Social Cognitive Development Lab</a> and was affiliated with <a href="https://www.michael-mccullough.com/" target="_blank" rel="noopener">Dr. Michael McCullough</a>'s Center for Research on Experimental Evolutionary Psychology (CREEP). I also worked as a lab manager at <a href="https://www.tsinghuakidlab.com/en/" target="_blank" rel="noopener">Tsinghua University Child Cognition Center</a> (PI: Dr. Stella Christie) and as Mitacs Globalink Research Fellow at <a href="https://cameronchildandteenstudies.psych.ubc.ca/" target="_blank" rel="noopener">UBC Child &amp; Teen Studies Lab</a> (PI: Dr. Catherine Ann Cameron). I earned my M.A. from the University of Chicago and B.S. from Beijing Normal University.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:s2shao@ucsd.edu">Email Me →</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=xIT3JIcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <a class="btn" href="#cv">CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/shuai-shao/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research" class="paper">
+  <div class="wrap">
+    <div class="eyebrow rv">Research</div>
+    <h2 class="rv">Economic<br><em>Socialization.</em></h2>
+    <div class="prose rv">
+      <p class="lede">From bartering to bitcoin, humans navigate an increasingly complex social world. In modern society, economic knowledge and financial well-being are essential for individuals to survive and thrive. How do we become competent citizens in this economic world? This question has captured the attention of researchers, educators, and policymakers. My research investigates economic cognition at multiple levels, from mental state inferences to reasoning about social institutions. I approach this fundamental question through diverse perspectives, including social and developmental psychology, behavioral economics, computational modeling, marketing, philosophy, and education. My primary focus is on childhood, a critical period during which social cognition is highly flexible and rapidly developing.</p>
+    </div>
+
+    <div class="levels">
+      <article class="level rv">
+        <div class="num">01 · Micro level</div>
+        <div class="prose">
+          <h3>Economic Reasoning about Mental States</h3>
+          <p>Starting in infancy, humans demonstrate the ability to make sophisticated social inferences about abstract mental states, such as motives and desires. My first line of research examines children’s mental-state reasoning within an economic context. I found that children are sensitive to profit motives and even penalize profit-driven high performers starting at age 7 (Shao et al., 2023). In another project, I am investigating inferences about desires: Can children recognize that people’s choices do not necessarily reflect their intrinsic desires when they are economically constrained (e.g., lacking the budget to purchase what they truly want)? This question has significant real-life implications. Many people hold stereotypes that impoverished individuals are irresponsible decision-makers (e.g., consuming unhealthy fast food) because they fail to account for the economic constraints disadvantaged individuals face. I argue that recognizing the constraints behind these “choices” is fundamental to acknowledging and addressing structural inequality.</p>
+        </div>
+      </article>
+      <article class="level rv">
+        <div class="num">02 · Meso level</div>
+        <div class="prose">
+          <h3>Inferences about Exchange Relationships and Interactions</h3>
+          <p>Compared to our ancestors, whose social networks were largely centered around kinship, we live in a more complex society with extensive social networks. Social psychologists have identified social relationship schemas that adults apply when expecting, interpreting, and participating in social interactions. One critical distinction is between communal sharing and economic exchange relationships: in a communal sharing relationship, people primarily focus on others’ needs without tracking their own contributions, whereas in an economic exchange relationship, people calculate costs and benefits and adhere to the principle of equal exchange.</p>
+          <p>My ongoing project examines the development of social relationship schemas in the United States and China. Younger children expect people to pay their best friend (a type of communal relationship) but not a stranger (a type of exchange relationship) for doing a favor, whereas older children and adults show the reverse pattern. These developmental patterns of inferences about social relationships and behaviors are bidirectional and cross-culturally similar. In open-ended responses, younger participants reason that it is important to pay best friends because money is valuable and presumably signals that they value the friendship. In contrast, older children and adults infer that monetary reciprocity makes relationships feel more distant. These findings have important implications for understanding how norms and expectations about social relationships and behaviors evolve during development, especially in economic society.</p>
+        </div>
+      </article>
+      <article class="level rv">
+        <div class="num">03 · Macro level</div>
+        <div class="prose">
+          <h3>Inferences about Incentives and Compensation Systems</h3>
+          <p>In daily life, parents and educators across various cultures widely use incentives to encourage children to achieve specific goals, such as giving them money for doing chores or earning good grades. However, few empirical studies have examined how children make inferences about incentives. My research shows that children aged 4 to 11 can make rich inferences based on incentive structures. For example, I presented child participants with a story about a protagonist eating two novel types of food: one for which the protagonist had to pay to eat (disincentivized food) and the other for which the protagonist was paid to eat (incentivized food). Results showed that participants inferred the incentivized food was healthier, less tasty, and less sugary compared to the disincentivized food. Beyond inferences about novel items, children as young as 4 demonstrated awareness of real-world schemas, recognizing that they would be rewarded for eating vegetables but not sugary treats (Shao &amp; Heyman, in prep).</p>
+          <p>In another study, I am examining the intuitive reasoning about compensation systems across development. Participants learned about an egalitarian organization where each employee was paid the same regardless of individual effort, and a merit-based organization where compensation was based on individual contributions. Participants perceived the merit-based company as more competitive and prone to interpersonal conflicts, despite both companies having the same level of productivity. Additionally, both male and female participants predicted that males, but not females, would favor a merit-based organization starting from 7 years old. This study highlights the early emergence of gender stereotypes even before individuals enter labor markets, potentially creating psychological barriers to career pursuit and development (Shao &amp; Heyman, under review).</p>
+        </div>
+      </article>
+    </div>
+    <p class="rv" style="margin-top:2.5rem">See <a href="#publications" style="color:var(--copper)">Publications</a> for related work. If you are interested in any of my current projects, I would love to have a chat!</p>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section id="publications">
+  <div class="wrap">
+    <div class="eyebrow rv">Publications</div>
+    <h2 class="rv">Selected<br><em>work.</em></h2>
+    <ol class="pubs">
+      <li class="pub rv">
+        <div class="yr">2026</div>
+        <div>
+          <p class="cite"><b>Shao, S.</b>, &amp; Heyman, G. D. (2026). <span class="title">Reasoning About the Merits of Meritocracy.</span> <span class="venue">Journal of Experimental Psychology: General.</span> Advance Online Publication. <a href="https://doi.org/10.1037/xge0001767" target="_blank" rel="noopener">https://doi.org/10.1037/xge0001767</a></p>
+          <div class="tags"><span class="tag">Economic Socialization</span><a href="https://www.researchgate.net/publication/392205775_Reasoning_about_the_merits_of_meritocracy" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/6fqmu/" target="_blank" rel="noopener">data and code ↗</a></div>
+        </div>
+      </li>
+      <li class="pub rv">
+        <div class="yr">2024</div>
+        <div>
+          <p class="cite"><b>Shao, S.</b>, &amp; Heyman, G. D. (2024). <span class="title">Lying to recommend unqualified friends: Diverging implications for interpersonal and epistemic trust inferences.</span> <span class="venue">Journal of Experimental Child Psychology, 241</span>, 105866. <a href="https://doi.org/10.1016/j.jecp.2024.105866" target="_blank" rel="noopener">https://doi.org/10.1016/j.jecp.2024.105866</a></p>
+          <div class="tags"><span class="tag">Moral Development</span><a href="https://doi.org/10.1016/j.jecp.2024.105866" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/nuxah/" target="_blank" rel="noopener">data and code ↗</a></div>
+        </div>
+      </li>
+      <li class="pub rv">
+        <div class="yr">2023</div>
+        <div>
+          <p class="cite"><b>Shao, S.</b>, Ribeiro, A. M., Fouladirad, S., Shrestha, C. M., Lee, K., &amp; Cameron, C. A. (2023). <span class="title">Adolescents’ moral reasoning when honesty and loyalty collide.</span> <span class="venue">Social Development.</span> <a href="https://doi.org/10.1111/sode.12700" target="_blank" rel="noopener">https://doi.org/10.1111/sode.12700</a></p>
+          <div class="tags"><span class="tag">Moral Development</span><a href="https://onlinelibrary.wiley.com/doi/epdf/10.1111/sode.12700" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/gs6kx/" target="_blank" rel="noopener">data and code ↗</a></div>
+        </div>
+      </li>
+      <li class="pub rv">
+        <div class="yr">2023</div>
+        <div>
+          <p class="cite"><b>Shao, S.</b>, Huang, J., Zhao, L., &amp; Heyman, G. D. (2023). <span class="title">The profit motive: Implications for children’s reasoning about merit-based resource distribution.</span> <span class="venue">Journal of Experimental Child Psychology, 226</span>, 105563. <a href="https://doi.org/10.1016/j.jecp.2022.105563" target="_blank" rel="noopener">https://doi.org/10.1016/j.jecp.2022.105563</a></p>
+          <div class="tags"><span class="tag">Economic Socialization</span><a href="https://doi.org/10.1016/j.jecp.2022.105563" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/9c8xq/" target="_blank" rel="noopener">data and code ↗</a></div>
+        </div>
+      </li>
+      <li class="pub rv">
+        <div class="yr">2022</div>
+        <div>
+          <p class="cite"><b>Shao, S.</b>, Stanzel, A., Duan, T. Y., McKay, S. L., &amp; Cameron, C. A. (2022). <span class="title">Adolescent Attachment, Affect, and Behavior as Related to Coping Responses to a Psychosocial Stressor.</span> <span class="venue">Child &amp; Youth Care Forum, 52</span>(4), 761-777. <a href="https://doi.org/10.1007/s10566-022-09718-5" target="_blank" rel="noopener">https://doi.org/10.1007/s10566-022-09718-5</a></p>
+          <div class="tags"><span class="tag">Coping</span><a href="https://link.springer.com/content/pdf/10.1007/s10566-022-09718-5.pdf" target="_blank" rel="noopener">pdf ↗</a></div>
+        </div>
+      </li>
+      <li class="pub rv">
+        <div class="yr">2021</div>
+        <div>
+          <p class="cite">Heyman, G. D., Compton, A. M., Amemiya, J., Ahn, S., &amp; <b>Shao, S.</b> (2021). <span class="title">Children’s reputation management: Learning to identify what is socially valued and acting upon it.</span> <span class="venue">Current Directions in Psychological Science, 30</span>(4), 315–320. <a href="https://doi.org/10.1177/09637214211009516" target="_blank" rel="noopener">https://doi.org/10.1177/09637214211009516</a></p>
+          <div class="tags"><span class="tag">Social Cognitive Development</span><a href="https://journals.sagepub.com/doi/epub/10.1177/09637214211009516" target="_blank" rel="noopener">pdf ↗</a></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CV ================= -->
+<section id="cv" class="paper">
+  <div class="wrap">
+    <div class="eyebrow rv">Curriculum Vitae</div>
+    <h2 class="rv">CV</h2>
+    <iframe class="cv-frame rv" src="https://drive.google.com/file/d/11AAV9aK61H9M9R6GGUP8Iolqach3gprp/preview" title="Shuai Shao CV" loading="lazy" allow="autoplay"></iframe>
+    <div class="links rv">
+      <a class="btn" href="https://drive.google.com/file/d/11AAV9aK61H9M9R6GGUP8Iolqach3gprp/view" target="_blank" rel="noopener">Open CV in a new tab ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHOTO ================= -->
+<figure class="band" id="band">
+  <figcaption>Photo by me · <a href="https://www.google.com/maps/place/Beijing+Temple+of+Confucius/@39.946903,116.414617,15z" target="_blank" rel="noopener">Beijing Temple of Confucius ↗</a></figcaption>
+</figure>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-cta">If you are interested in any of my projects, <em>I would love to have a chat!</em></p>
+    <div class="links">
+      <a class="btn" href="mailto:s2shao@ucsd.edu">Email Me →</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=xIT3JIcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/shuai-shao/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-grid">
+      <span>© <span id="yr">2026</span> Shuai Shao 邵率</span>
+      <span><a href="https://www.bccooperationlab.com/" target="_blank" rel="noopener">Cooperation Lab ↗</a><a href="#top">Back to top ↑</a></span>
+      <span>Boston · Remote</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== Edit the typed text here =====
+   Row 1 types once. Row 2 types, pauses, then cycles through row2Cycle.
+   Each item is [word after the 1st S, word after the 2nd S].
+   Set "loop" to false to type once and stop. */
+const CONFIG = {
+  l1: "I am",
+  row1: ["huai", "hao"],
+  // "\n" marks a line break; phones use the narrower version
+  l2: "studying how children\nreason about",
+  l2Mobile: "studying how\nchildren\nreason about",
+  row2Cycle: [
+    ["ocial", "tructures"],
+    ["ocial", "ignals"]
+  ],
+  loop: true,
+  typeSpeed: 70,      // ms per character
+  deleteSpeed: 35,
+  holdFull: 2600      // ms to hold before deleting
+};
+
+(() => {
+  const $ = id => document.getElementById(id);
+  const caret = document.createElement("span");
+  caret.className = "caret";
+
+  // reserve width for the longest variant so nothing jumps around
+  const longest = i => CONFIG.row2Cycle.map(p => p[i]).reduce((a, b) => b.length > a.length ? b : a);
+  $("m2-sizer").textContent = longest(0);
+  $("r2-sizer").textContent = longest(1);
+  const phone = window.matchMedia("(max-width: 600px)");
+  CONFIG.l2 = phone.matches ? CONFIG.l2Mobile : CONFIG.l2;
+  $("l-sizer").textContent = CONFIG.l1 + "\n" + CONFIG.l2;
+
+  // even line spacing for the left block, matched to the right-hand words
+  const fit = () => {
+    const ss = document.querySelector(".ss").getBoundingClientRect();
+    const a = $("m1").parentElement.getBoundingClientRect();
+    const b = $("m2").parentElement.getBoundingClientRect();
+    const c1 = a.top + a.height / 2, c2 = b.top + b.height / 2;
+    const n = 1 + CONFIG.l2.split("\n").length;
+    const lh = (c2 - c1) / (n - 1);
+    const lb = $("lblock");
+    lb.style.lineHeight = lh + "px";
+    lb.style.marginTop = (c1 - lh / 2 - ss.top) + "px";
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener("resize", fit);
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) {
+    $("l1").textContent = CONFIG.l1; $("m1").textContent = CONFIG.row1[0]; $("r1").textContent = CONFIG.row1[1];
+    $("lbr").textContent = "\n"; $("l2").textContent = CONFIG.l2; $("m2").textContent = CONFIG.row2Cycle[0][0]; $("r2").textContent = CONFIG.row2Cycle[0][1];
+    return;
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const jitter = base => base * (0.6 + Math.random() * 0.8);
+
+  async function type(el, text) {
+    el.textContent = ""; el.appendChild(caret);
+    for (const ch of text) {
+      caret.before(ch);
+      await sleep(jitter(CONFIG.typeSpeed));
+    }
+  }
+  async function erase(el) {
+    el.appendChild(caret);
+    while (el.textContent.length) {
+      const node = caret.previousSibling;
+      if (!node) break;
+      node.textContent = node.textContent.slice(0, -1);
+      if (!node.textContent) node.remove();
+      await sleep(CONFIG.deleteSpeed);
+    }
+  }
+
+  async function run() {
+    await sleep(500);
+    await type($("l1"), CONFIG.l1);   await sleep(220);
+    await type($("m1"), CONFIG.row1[0]); await sleep(160);
+    await type($("r1"), CONFIG.row1[1]); await sleep(700);
+    $("lbr").textContent = "\n";
+    await type($("l2"), CONFIG.l2);   await sleep(220);
+
+    let i = 0;
+    while (true) {
+      const [a, b] = CONFIG.row2Cycle[i];
+      await type($("m2"), a); await sleep(140);
+      await type($("r2"), b);
+      if (!CONFIG.loop || CONFIG.row2Cycle.length < 2) return;
+      await sleep(CONFIG.holdFull);
+      await erase($("r2")); await erase($("m2"));
+      await sleep(300);
+      i = (i + 1) % CONFIG.row2Cycle.length;
+    }
+  }
+  run();
+})();
+
+/* header turns solid after the hero */
+(() => {
+  const bar = document.getElementById("top-bar");
+  const hero = document.querySelector(".hero");
+  new IntersectionObserver(([e]) => bar.classList.toggle("solid", !e.isIntersecting),
+    { rootMargin: "-68px 0px 0px 0px" }).observe(hero);
+})();
+
+/* reveal on scroll */
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+})();
+
+/* cover photo: local cover.jpg if present, otherwise the current Google-hosted one */
+(() => {
+  const band = document.getElementById("band");
+  const fallback = "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQex1mznPnwgmoYyDPgBbracLsllB2XgaqQ1CZOpu4f_DIfmbXwC-dSY1bPG4SlhYFKTAwvZDBt_VGjk-sfsX05yz76nXOt3SyF5f9K8bw7bVgcaI7YHjQbE42p-yoaFPyh8PWKfCab5X0TBylx6uAsMlrYVg-e_x089oAnt2Jg6h1B1uepI3AMiymzJhac=w2400";
+  const img = new Image();
+  img.onload = () => band.style.backgroundImage = "url(cover.jpg)";
+  img.onerror = () => band.style.backgroundImage = 'url("' + fallback + '")';
+  img.src = "cover.jpg";
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
