@@ -153,6 +153,10 @@
   .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
   .rv.in{opacity:1;transform:none}
 
+  body.sub main{padding-top:68px}
+  body.sub main > section:first-child{border-top:0}
+  nav a[aria-current=page]{opacity:1;color:var(--copper)}
+
   @media (max-width:820px){
     nav ul{gap:1.1rem}
     .logo small{display:none}
@@ -163,7 +167,9 @@
     section{padding:5rem 0}
   }
   @media (max-width:600px){
-    nav{display:none}
+    nav ul{gap:.8rem}
+    nav a{font-size:.82rem}
+    .logo .phd{display:none}
     .ss{--S:min(28vw, 40vh);--t:calc(var(--S) * .14);padding-inline:.75rem;column-gap:calc(var(--S) * .05)}
     .hero-meta > span{display:none}
     .hero-meta{justify-content:flex-end}
@@ -179,13 +185,13 @@
 
 <header id="top-bar">
   <div class="wrap bar">
-    <a class="logo" href="#top">Shuai Shao<span class="phd">, Ph.D.</span><small>邵率</small></a>
+    <a class="logo" href="index.html">Shuai Shao<span class="phd">, Ph.D.</span><small>邵率</small></a>
     <nav aria-label="Primary">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#cv">CV</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="cv.html">CV</a></li>
       </ul>
     </nav>
   </div>
@@ -231,108 +237,6 @@
         <a class="btn" href="https://www.linkedin.com/in/shuai-shao/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="https://drive.google.com/file/d/11AAV9aK61H9M9R6GGUP8Iolqach3gprp/view" target="_blank" rel="noopener">CV ↗</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= RESEARCH ================= -->
-<section id="research" class="paper">
-  <div class="wrap">
-    <div class="eyebrow rv">Research</div>
-    <h2 class="rv">Economic<br><em>Socialization.</em></h2>
-    <div class="prose rv">
-      <p class="lede">From bartering to bitcoin, humans navigate an increasingly complex social world. In modern society, economic knowledge and financial well-being are essential for individuals to survive and thrive. How do we become competent citizens in this economic world? This question has captured the attention of researchers, educators, and policymakers. My research investigates economic cognition at multiple levels, from mental state inferences to reasoning about social institutions. I approach this fundamental question through diverse perspectives, including social and developmental psychology, behavioral economics, computational modeling, marketing, philosophy, and education. My primary focus is on childhood, a critical period during which social cognition is highly flexible and rapidly developing.</p>
-    </div>
-
-    <div class="levels">
-      <article class="level rv">
-        <div class="num">01 · Micro level</div>
-        <div class="prose">
-          <h3>Economic Reasoning about Mental States</h3>
-          <p>Starting in infancy, humans demonstrate the ability to make sophisticated social inferences about abstract mental states, such as motives and desires. My first line of research examines children’s mental-state reasoning within an economic context. I found that children are sensitive to profit motives and even penalize profit-driven high performers starting at age 7 (Shao et al., 2023). In another project, I am investigating inferences about desires: Can children recognize that people’s choices do not necessarily reflect their intrinsic desires when they are economically constrained (e.g., lacking the budget to purchase what they truly want)? This question has significant real-life implications. Many people hold stereotypes that impoverished individuals are irresponsible decision-makers (e.g., consuming unhealthy fast food) because they fail to account for the economic constraints disadvantaged individuals face. I argue that recognizing the constraints behind these “choices” is fundamental to acknowledging and addressing structural inequality.</p>
-        </div>
-      </article>
-      <article class="level rv">
-        <div class="num">02 · Meso level</div>
-        <div class="prose">
-          <h3>Inferences about Exchange Relationships and Interactions</h3>
-          <p>Compared to our ancestors, whose social networks were largely centered around kinship, we live in a more complex society with extensive social networks. Social psychologists have identified social relationship schemas that adults apply when expecting, interpreting, and participating in social interactions. One critical distinction is between communal sharing and economic exchange relationships: in a communal sharing relationship, people primarily focus on others’ needs without tracking their own contributions, whereas in an economic exchange relationship, people calculate costs and benefits and adhere to the principle of equal exchange.</p>
-          <p>My ongoing project examines the development of social relationship schemas in the United States and China. Younger children expect people to pay their best friend (a type of communal relationship) but not a stranger (a type of exchange relationship) for doing a favor, whereas older children and adults show the reverse pattern. These developmental patterns of inferences about social relationships and behaviors are bidirectional and cross-culturally similar. In open-ended responses, younger participants reason that it is important to pay best friends because money is valuable and presumably signals that they value the friendship. In contrast, older children and adults infer that monetary reciprocity makes relationships feel more distant. These findings have important implications for understanding how norms and expectations about social relationships and behaviors evolve during development, especially in economic society.</p>
-        </div>
-      </article>
-      <article class="level rv">
-        <div class="num">03 · Macro level</div>
-        <div class="prose">
-          <h3>Inferences about Incentives and Compensation Systems</h3>
-          <p>In daily life, parents and educators across various cultures widely use incentives to encourage children to achieve specific goals, such as giving them money for doing chores or earning good grades. However, few empirical studies have examined how children make inferences about incentives. My research shows that children aged 4 to 11 can make rich inferences based on incentive structures. For example, I presented child participants with a story about a protagonist eating two novel types of food: one for which the protagonist had to pay to eat (disincentivized food) and the other for which the protagonist was paid to eat (incentivized food). Results showed that participants inferred the incentivized food was healthier, less tasty, and less sugary compared to the disincentivized food. Beyond inferences about novel items, children as young as 4 demonstrated awareness of real-world schemas, recognizing that they would be rewarded for eating vegetables but not sugary treats (Shao &amp; Heyman, in prep).</p>
-          <p>In another study, I am examining the intuitive reasoning about compensation systems across development. Participants learned about an egalitarian organization where each employee was paid the same regardless of individual effort, and a merit-based organization where compensation was based on individual contributions. Participants perceived the merit-based company as more competitive and prone to interpersonal conflicts, despite both companies having the same level of productivity. Additionally, both male and female participants predicted that males, but not females, would favor a merit-based organization starting from 7 years old. This study highlights the early emergence of gender stereotypes even before individuals enter labor markets, potentially creating psychological barriers to career pursuit and development (Shao &amp; Heyman, under review).</p>
-        </div>
-      </article>
-    </div>
-    <p class="rv" style="margin-top:2.5rem">See <a href="#publications" style="color:var(--copper)">Publications</a> for related work. If you are interested in any of my current projects, I would love to have a chat!</p>
-  </div>
-</section>
-
-<!-- ================= PUBLICATIONS ================= -->
-<section id="publications">
-  <div class="wrap">
-    <div class="eyebrow rv">Publications</div>
-    <h2 class="rv">Selected<br><em>work.</em></h2>
-    <ol class="pubs">
-      <li class="pub rv">
-        <div class="yr">2026</div>
-        <div>
-          <p class="cite"><b>Shao, S.</b>, &amp; Heyman, G. D. (2026). <span class="title">Reasoning About the Merits of Meritocracy.</span> <span class="venue">Journal of Experimental Psychology: General.</span> Advance Online Publication. <a href="https://doi.org/10.1037/xge0001767" target="_blank" rel="noopener">https://doi.org/10.1037/xge0001767</a></p>
-          <div class="tags"><span class="tag">Economic Socialization</span><a href="https://www.researchgate.net/publication/392205775_Reasoning_about_the_merits_of_meritocracy" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/6fqmu/" target="_blank" rel="noopener">data and code ↗</a></div>
-        </div>
-      </li>
-      <li class="pub rv">
-        <div class="yr">2024</div>
-        <div>
-          <p class="cite"><b>Shao, S.</b>, &amp; Heyman, G. D. (2024). <span class="title">Lying to recommend unqualified friends: Diverging implications for interpersonal and epistemic trust inferences.</span> <span class="venue">Journal of Experimental Child Psychology, 241</span>, 105866. <a href="https://doi.org/10.1016/j.jecp.2024.105866" target="_blank" rel="noopener">https://doi.org/10.1016/j.jecp.2024.105866</a></p>
-          <div class="tags"><span class="tag">Moral Development</span><a href="https://doi.org/10.1016/j.jecp.2024.105866" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/nuxah/" target="_blank" rel="noopener">data and code ↗</a></div>
-        </div>
-      </li>
-      <li class="pub rv">
-        <div class="yr">2023</div>
-        <div>
-          <p class="cite"><b>Shao, S.</b>, Ribeiro, A. M., Fouladirad, S., Shrestha, C. M., Lee, K., &amp; Cameron, C. A. (2023). <span class="title">Adolescents’ moral reasoning when honesty and loyalty collide.</span> <span class="venue">Social Development.</span> <a href="https://doi.org/10.1111/sode.12700" target="_blank" rel="noopener">https://doi.org/10.1111/sode.12700</a></p>
-          <div class="tags"><span class="tag">Moral Development</span><a href="https://onlinelibrary.wiley.com/doi/epdf/10.1111/sode.12700" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/gs6kx/" target="_blank" rel="noopener">data and code ↗</a></div>
-        </div>
-      </li>
-      <li class="pub rv">
-        <div class="yr">2023</div>
-        <div>
-          <p class="cite"><b>Shao, S.</b>, Huang, J., Zhao, L., &amp; Heyman, G. D. (2023). <span class="title">The profit motive: Implications for children’s reasoning about merit-based resource distribution.</span> <span class="venue">Journal of Experimental Child Psychology, 226</span>, 105563. <a href="https://doi.org/10.1016/j.jecp.2022.105563" target="_blank" rel="noopener">https://doi.org/10.1016/j.jecp.2022.105563</a></p>
-          <div class="tags"><span class="tag">Economic Socialization</span><a href="https://doi.org/10.1016/j.jecp.2022.105563" target="_blank" rel="noopener">pdf ↗</a><a href="https://osf.io/9c8xq/" target="_blank" rel="noopener">data and code ↗</a></div>
-        </div>
-      </li>
-      <li class="pub rv">
-        <div class="yr">2022</div>
-        <div>
-          <p class="cite"><b>Shao, S.</b>, Stanzel, A., Duan, T. Y., McKay, S. L., &amp; Cameron, C. A. (2022). <span class="title">Adolescent Attachment, Affect, and Behavior as Related to Coping Responses to a Psychosocial Stressor.</span> <span class="venue">Child &amp; Youth Care Forum, 52</span>(4), 761-777. <a href="https://doi.org/10.1007/s10566-022-09718-5" target="_blank" rel="noopener">https://doi.org/10.1007/s10566-022-09718-5</a></p>
-          <div class="tags"><span class="tag">Coping</span><a href="https://link.springer.com/content/pdf/10.1007/s10566-022-09718-5.pdf" target="_blank" rel="noopener">pdf ↗</a></div>
-        </div>
-      </li>
-      <li class="pub rv">
-        <div class="yr">2021</div>
-        <div>
-          <p class="cite">Heyman, G. D., Compton, A. M., Amemiya, J., Ahn, S., &amp; <b>Shao, S.</b> (2021). <span class="title">Children’s reputation management: Learning to identify what is socially valued and acting upon it.</span> <span class="venue">Current Directions in Psychological Science, 30</span>(4), 315–320. <a href="https://doi.org/10.1177/09637214211009516" target="_blank" rel="noopener">https://doi.org/10.1177/09637214211009516</a></p>
-          <div class="tags"><span class="tag">Social Cognitive Development</span><a href="https://journals.sagepub.com/doi/epub/10.1177/09637214211009516" target="_blank" rel="noopener">pdf ↗</a></div>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= CV ================= -->
-<section id="cv" class="paper">
-  <div class="wrap">
-    <div class="eyebrow rv">Curriculum Vitae</div>
-    <h2 class="rv">CV</h2>
-    <iframe class="cv-frame rv" src="https://drive.google.com/file/d/11AAV9aK61H9M9R6GGUP8Iolqach3gprp/preview" title="Shuai Shao CV" loading="lazy" allow="autoplay"></iframe>
-    <div class="links rv">
-      <a class="btn" href="https://drive.google.com/file/d/11AAV9aK61H9M9R6GGUP8Iolqach3gprp/view" target="_blank" rel="noopener">Open CV in a new tab ↗</a>
     </div>
   </div>
 </section>
