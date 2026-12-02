@@ -138,12 +138,6 @@
   /* cv */
   .cv-frame{width:100%;height:80vh;border:1px solid var(--rule);border-radius:4px;background:#fff}
 
-  /* photo band */
-  .band{height:60vh;background:var(--plum-deep) center/cover no-repeat;position:relative}
-  .band figcaption{position:absolute;right:1.5rem;bottom:1.2rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
-                   text-transform:uppercase;color:rgba(245,241,234,.8);background:rgba(26,26,31,.35);padding:.35rem .7rem;border-radius:3px}
-  .band figcaption a{text-decoration:none}
-
   /* footer */
   footer{background:var(--plum-deep);color:var(--ivory);padding:5rem 0 2.5rem}
   .foot-cta{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;max-width:20ch}
@@ -343,10 +337,6 @@
   </div>
 </section>
 
-<!-- ================= PHOTO ================= -->
-<figure class="band" id="band">
-  <figcaption>Photo by me · <a href="https://www.google.com/maps/place/Beijing+Temple+of+Confucius/@39.946903,116.414617,15z" target="_blank" rel="noopener">Beijing Temple of Confucius ↗</a></figcaption>
-</figure>
 </main>
 
 <footer>
@@ -360,8 +350,7 @@
     </div>
     <div class="foot-grid">
       <span>© <span id="yr">2026</span> Shuai Shao 邵率</span>
-      <span><a href="https://www.bccooperationlab.com/" target="_blank" rel="noopener">Cooperation Lab ↗</a><a href="#top">Back to top ↑</a></span>
-      <span>Boston · Remote</span>
+      <span><a href="#top">Back to top ↑</a></span>
     </div>
   </div>
 </footer>
@@ -483,16 +472,7 @@ const CONFIG = {
   document.querySelectorAll(".rv").forEach(el => io.observe(el));
 })();
 
-/* cover photo: local cover.jpg if present, otherwise the current Google-hosted one */
-(() => {
-  const band = document.getElementById("band");
-  const fallback = "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQex1mznPnwgmoYyDPgBbracLsllB2XgaqQ1CZOpu4f_DIfmbXwC-dSY1bPG4SlhYFKTAwvZDBt_VGjk-sfsX05yz76nXOt3SyF5f9K8bw7bVgcaI7YHjQbE42p-yoaFPyh8PWKfCab5X0TBylx6uAsMlrYVg-e_x089oAnt2Jg6h1B1uepI3AMiymzJhac=w2400";
-  const img = new Image();
-  img.onload = () => band.style.backgroundImage = "url(cover.jpg)";
-  img.onerror = () => band.style.backgroundImage = 'url("' + fallback + '")';
-  img.src = "cover.jpg";
-  document.getElementById("yr").textContent = new Date().getFullYear();
-})();
+document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
