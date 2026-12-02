@@ -32,14 +32,14 @@
          color:var(--ivory);border-bottom:1px solid transparent}
   header.solid{background:rgba(245,241,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
                color:var(--graphite);border-color:var(--rule)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{font-weight:600;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-weight:600;font-size:1.45rem;letter-spacing:-.02em;text-decoration:none}
   .logo i{font-style:normal;color:var(--copper-bright)}
   header.solid .logo i{color:var(--copper)}
   .logo small{font-weight:400;font-size:.85rem;opacity:.7;margin-left:.4rem}
   .logo .phd{font-weight:400;opacity:.55}
-  nav ul{display:flex;gap:1.75rem;list-style:none}
-  nav a{text-decoration:none;font-size:.92rem;opacity:.85}
+  nav ul{display:flex;gap:2rem;list-style:none}
+  nav a{text-decoration:none;font-size:1.05rem;opacity:.85}
   nav a:hover{opacity:1;color:var(--copper-bright)}
   header.solid nav a:hover{color:var(--copper)}
 
@@ -154,7 +154,7 @@
   .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
   .rv.in{opacity:1;transform:none}
 
-  body.sub main{padding-top:68px}
+  body.sub main{padding-top:76px}
   body.sub main > section:first-child{border-top:0}
   nav a[aria-current=page]{opacity:1;color:var(--copper)}
 
@@ -169,7 +169,8 @@
   }
   @media (max-width:600px){
     nav ul{gap:.8rem}
-    nav a{font-size:.82rem}
+    nav a{font-size:.85rem}
+    .logo{font-size:1.1rem}
     .logo .phd{display:none}
     .ss{--S:min(28vw, 40vh);--t:calc(var(--S) * .14);padding-inline:.75rem;column-gap:calc(var(--S) * .05)}
     .hero-meta > span{display:none}
@@ -186,7 +187,7 @@
 
 <header id="top-bar" class="solid">
   <div class="wrap bar">
-    <a class="logo" href="index.html">Shuai Shao<span class="phd">, Ph.D.</span><small>邵率</small></a>
+    <a class="logo" href="index.html">Shuai Shao<span class="phd">, Ph.D.</span></a>
     <nav aria-label="Primary">
       <ul>
         <li><a href="index.html#about">About</a></li>
